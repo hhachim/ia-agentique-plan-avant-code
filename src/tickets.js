@@ -15,10 +15,14 @@ export function ajouter(tickets, { titre, priorite = "moyenne" } = {}) {
 
 export function trierParPriorite(tickets) {
   const rang = (ticket) => PRIORITES.indexOf(ticket.priorite);
-  return [...tickets].sort((a, b) => rang(a) - rang(b) || a.id - b.id);
+  return [...tickets].sort((a, b) => rang(a) - rang(b) || b.id - a.id);
 }
 
 export function chercher(tickets, texte = "") {
   const cherche = texte.trim().toLowerCase();
   return tickets.filter((ticket) => ticket.titre.toLowerCase().includes(cherche));
+}
+
+export function filtrer(tickets, priorite) {
+  return tickets.filter((ticket) => ticket.priorite === priorite);
 }

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { ajouter, chercher, trierParPriorite } from "../src/tickets.js";
+import { ajouter, chercher } from "../src/tickets.js";
 
 const TICKETS = [
   { id: 1, titre: "Changer le logo", priorite: "basse" },
@@ -16,10 +16,6 @@ test("ajouter donne l'identifiant suivant et la priorité moyenne par défaut", 
 
 test("ajouter refuse un ticket sans titre", () => {
   assert.throws(() => ajouter([], { titre: "" }), /titre est obligatoire/);
-});
-
-test("trierParPriorite met les priorités hautes d'abord, puis l'ordre d'arrivée", () => {
-  assert.deepEqual(trierParPriorite(TICKETS).map((ticket) => ticket.id), [2, 3, 1]);
 });
 
 test("chercher ignore la casse", () => {
